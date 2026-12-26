@@ -39,12 +39,12 @@ export type UpdateCommentOptions = z.infer<typeof UpdateCommentSchema>;
 // return the actual Comment model, not an "action" wrapper.
 const CommentsResponseSchema = z.object({
   items: z.array(PlankaCommentSchema),
-  included: z.record(z.any()).optional(),
+  included: z.record(z.string(), z.any()).optional(),
 });
 
 const CommentResponseSchema = z.object({
   item: PlankaCommentSchema,
-  included: z.record(z.any()).optional(),
+  included: z.record(z.string(), z.any()).optional(),
 });
 
 export async function createComment(options: CreateCommentOptions) {
